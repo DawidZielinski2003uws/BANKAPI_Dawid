@@ -96,7 +96,7 @@ namespace BANKAPI.Controllers
             receiver.Balance += incoming.Amount;
             Store.Transactions.Add(incoming);
 
-            return Ok(new { received = incoming });
+            return Ok(new { transactionStatus = 1 });
         }
     }
 }
