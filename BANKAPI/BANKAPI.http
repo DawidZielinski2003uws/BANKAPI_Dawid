@@ -1,0 +1,6 @@
+@BANKAPI_HostAddress = http://localhost:5051
+
+GET {{BANKAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
