@@ -1,5 +1,4 @@
 using BANKAPI.Data;
-using BANKAPI.Endpoints;
 using BANKAPI.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -25,6 +24,7 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddControllers(); 
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddSingleton<InMemoryStore>();
 builder.Services.AddSingleton<PartnerAuthService>();
@@ -50,6 +50,7 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Wklej sam token (bez słowa 'Bearer') - Swagger dopisze je sam."
     });
 
+
     options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
         [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
@@ -70,9 +71,6 @@ if (app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapAuthEndpoints();
-app.MapClientEndpoints();
-app.MapAccountEndpoints();
-app.MapTransactionEndpoints();
+app.MapControllers();
 
 app.Run();
